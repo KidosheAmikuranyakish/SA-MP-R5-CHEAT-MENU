@@ -187,8 +187,8 @@ extern inline void DrawMenu(LPDIRECT3DDEVICE9 pDevice, bool condition)
 
 			ImGui::BeginChild(AY_OBFUSCATE("##titleBar"), { -1,50 });
 			ImGui::Image(TitleLogo, { 262.f , 50.f});
-			ImGui::SameLine(30.f);
-			if(ImGui::Button("Save config"))
+			ImGui::SameLine(262.f+230.f);
+			if(ImGui::Button(AY_OBFUSCATE("Save config")))
 				pConfig->Save();
 			ImGui::EndChild();
 			ImGui::Image(Separator_ImgT, { 1002 , 12.f });
@@ -291,7 +291,7 @@ extern inline void DrawMenu(LPDIRECT3DDEVICE9 pDevice, bool condition)
 
 			if (currtab == 5)
 			{
-				if (ImGui::Button(AY_OBFUSCATE("SEND TRASH PICKUP")))
+				if (ImGui::Button(AY_OBFUSCATE("Reconnect")))
 				{
 					safeReconnect();
 				}
