@@ -83,15 +83,20 @@ static float radiusfov = 190.f;
 
 extern inline void DrawMenu(LPDIRECT3DDEVICE9 pDevice, bool condition) 
 {
+
+
+	if (GetAsyncKeyState(VK_ADD) & 0x1)
+		acceptCorridaUber(0);
+
+	if (GetAsyncKeyState(VK_SUBTRACT) & 0x1)
+		acceptCorridaUber(1);
+
+
 	static DWORD lasTick;
-
-
 	ewnr(pDevice);
 	ImGui_ImplDX9_NewFrame();
 	ImGui_ImplWin32_NewFrame();
 	ImGui::NewFrame();
-
-
 
 	ImGui::GetIO().MouseDrawCursor = condition;
 
@@ -182,6 +187,9 @@ extern inline void DrawMenu(LPDIRECT3DDEVICE9 pDevice, bool condition)
 
 			ImGui::BeginChild(AY_OBFUSCATE("##titleBar"), { -1,50 });
 			ImGui::Image(TitleLogo, { 262.f , 50.f});
+			ImGui::SameLine(30.f);
+			if(ImGui::Button("Save config"))
+				pConfig->Save();
 			ImGui::EndChild();
 			ImGui::Image(Separator_ImgT, { 1002 , 12.f });
 
@@ -290,40 +298,34 @@ extern inline void DrawMenu(LPDIRECT3DDEVICE9 pDevice, bool condition)
 			}
 
 
-			/*
-			if (currtab == 3)
+			if (currtab == 5)
 			{
-				ImGui::Checkbox("Ativar Auto PM", &pConfig->auto_pm);
+				if (ImGui::CollapsingHeader("Mini Macro Uber"))
+				{
+					ImGui::Text(AY_OBFUSCATE("Ultimo jogador a pedir uber [%d]"), pConfig->Uber_toId);
+					ImGui::Separator();
+					ImGui::Button("[+] -> Aceitar", { -1, 0 });
+					ImGui::Button("[-] -> Deletar o id", { -1, 0 });
+				}
+				if (ImGui::CollapsingHeader("Mini Macro Auto Policial"))
+				{
+					ImGui::Checkbox("Ativar Auto PM", &pConfig->auto_pm);
+				}
+				if (ImGui::CollapsingHeader("Mini Macro Auto Paramedico"))
+				{
+					ImGui::Checkbox("Ativar Auto Paramedico", &pConfig->auto_paramedico);
+				}
+
+				if (ImGui::CollapsingHeader("Mini Macro Auto /abrir (airdrop)"))
+				{
+					ImGui::InputInt("Delay", &delay, 5);
+					ImGui::Checkbox("Ativar", &activateAidropMacro);
+				}
 			}
 
-			if (currtab == 4)
-			{
-				ImGui::Checkbox("Ativar Auto Paramedico", &pConfig->auto_paramedico);
-			}
 
-			if (currtab == 87)
-			{
-				ImGui::InputInt("Delay", &delay, 5);
-				ImGui::Checkbox("Ativar", &activateAidropMacro);
-			}
-
-			if (currtab == 88)
-			{
-				ImGui::Text(" Targetered player: [%d]", pConfig->Uber_toId);
-				ImGui::Separator();
-				ImGui::Button("[+] -> Aceitar", { -1, 0 });
-				ImGui::Button("[-] -> Deletar o id", { -1, 0 });
-			}*/
-
-
-			/*if (activateAidropMacro)
+			if (activateAidropMacro)
 				sendCmdOpen();
-
-			if (GetAsyncKeyState(VK_ADD) & 0x1)
-				acceptCorridaUber(0);
-
-			if (GetAsyncKeyState(VK_SUBTRACT) & 0x1)
-				acceptCorridaUber(1);*/
 
 			ImGui::PopFont();
 			ImGui::EndChild();

@@ -336,10 +336,12 @@ void __fastcall RakHook::hkAddChatMessage(void* __this, void* unk, DWORD color, 
 
 void RakHook::hTakescreenshot()
 {
-	pConfig->canDraw = false;
-	std::this_thread::sleep_for(std::chrono::seconds(2));
-	pRakhook->oTakescreenshot();
-	pConfig->canDraw = true;
+
+	return;
+	//pConfig->canDraw = false;
+	//std::this_thread::sleep_for(std::chrono::seconds(2));
+	//pConfig->canDraw = true;
+	//__asm NOP
 }
 
 struct structa {
