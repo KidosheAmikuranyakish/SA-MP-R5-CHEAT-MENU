@@ -1,7 +1,4 @@
 #include "main.h"
-#include <CGame.h>
-
-
 
 
 
@@ -47,9 +44,9 @@ DWORD WINAPI Main(LPVOID hModul)
           //  Sleep(1);
         //}
     }
+
     return 0x0;
 }
-
 
 
 BOOL WINAPI DllMain(HMODULE hinstDLL,  DWORD fdwReason, LPVOID lpReserved)

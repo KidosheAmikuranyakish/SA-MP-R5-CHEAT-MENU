@@ -39,48 +39,51 @@ public:
 				ToggleInformations = cfg["ESP"]["ToggleInformations"].get<bool>();
 				LinePosition = cfg["ESP"]["LinePosition"].get<int>();
 				EspFov = cfg["ESP"]["EspFov"].get<float>();
-				trickness = cfg["ESP"]["trickness"].get<float>();
+				trickness = cfg["ESP"]["trickness"].get<float>(); // i mean thickness hahahah
 
 				//Aim - AimBot
-				Radius = cfg["AIM"]["Radius"];
-				ToggleSilent = cfg["AIM"]["ToggleSilent"];
-				IgnoreTeam = cfg["AIM"]["IgnoreTeam"];
-				IgnoreEverything = cfg["AIM"]["IgnoreEverything"];
-				NoRecoil = cfg["AIM"]["NoRecoil"];
-				AimX = cfg["AIM"]["AimX"];
-				AimY = cfg["AIM"]["AimY"];
+				Radius = cfg["AIM"]["Radius"].get<float>();
+				ToggleSilent = cfg["AIM"]["ToggleSilent"].get<bool>();
+				IgnoreTeam = cfg["AIM"]["IgnoreTeam"].get<bool>();
+				IgnoreEverything = cfg["AIM"]["IgnoreEverything"].get<bool>();
+				NoRecoil = cfg["AIM"]["NoRecoil"].get<bool>();
+				AimX = cfg["AIM"]["AimX"].get<float>();
+				AimY = cfg["AIM"]["AimY"].get<float>();
 
 
 				//AUTO_PM
-				auto_pm = cfg["AUTO_POLICIAL"]["auto_pm"];
-				abordar = cfg["AUTO_POLICIAL"]["abordar"];
-				algemar = cfg["AUTO_POLICIAL"]["algemar"];
-				prender = cfg["AUTO_POLICIAL"]["prender"];
+				auto_pm = cfg["AUTO_POLICIAL"]["auto_pm"].get<bool>();
+				abordar = cfg["AUTO_POLICIAL"]["abordar"].get<int>();
+				algemar = cfg["AUTO_POLICIAL"]["algemar"].get<int>();
+				prender = cfg["AUTO_POLICIAL"]["prender"].get<int>();
 
 
 
 				//RADAR
-				RadarSize_X = cfg["RADAR"]["RadarSize_X"];
-				RadarSize_Y = cfg["RADAR"]["RadarSize_Y"];
-				Radar_Opacity = cfg["RADAR"]["Radar_Opacity"];
-				RadarX = cfg["RADAR"]["RadarX"];
-				RadarY = cfg["RADAR"]["RadarY"];
+				RadarSize_X = cfg["RADAR"]["RadarSize_X"].get<float>();
+				RadarSize_Y = cfg["RADAR"]["RadarSize_Y"].get<float>();
+				Radar_Opacity = cfg["RADAR"]["Radar_Opacity"].get<int>();
+				RadarX = cfg["RADAR"]["RadarX"].get<float>();
+				RadarY = cfg["RADAR"]["RadarY"].get<float>();
 
 
 				// AIMBOT MESMO
-				ToggleAimBot = cfg["AIM"]["ToggleAimBot"];
-				ToggleLockY = cfg["AIM"]["ToggleLockY"];
-				AimBotSmoothness = cfg["AIM"]["AimBotSmoothness"];
+				ToggleAimBot = cfg["AIM"]["ToggleAimBot"].get<bool>();
+				ToggleLockY = cfg["AIM"]["ToggleLockY"].get<bool>();
+				AimBotSmoothness = cfg["AIM"]["AimBotSmoothness"].get<float>();
 
 
 
 
 				//AUTO_PM
-				auto_paramedico = cfg["AUTO_PARAMEDICO"]["auto_paramedico"];
-				vender_vacina = cfg["AUTO_PARAMEDICO"]["vender_vacina"];
-				vender_cura = cfg["AUTO_PARAMEDICO"]["vender_cura"];
+				auto_paramedico = cfg["AUTO_PARAMEDICO"]["auto_paramedico"].get<bool>();
+				vender_vacina = cfg["AUTO_PARAMEDICO"]["vender_vacina"].get<int>();
+				vender_cura = cfg["AUTO_PARAMEDICO"]["vender_cura"].get<int>();
 
 				std::cout << " Working Path: " << std::filesystem::current_path() << '\n' << '\n' << cfg.dump(4) << '\n';
+
+
+				config.close();
 			}
 		}
 	}

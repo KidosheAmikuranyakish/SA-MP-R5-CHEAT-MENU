@@ -22,11 +22,6 @@ public:
 	void installHook();
 	void UninstallHook();
 private:
-	static 
-
-
-
-
 
 	void CreateDevice(DWORD* vTable);
 	void CreateDirectInput()

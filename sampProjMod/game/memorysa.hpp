@@ -4,8 +4,6 @@
 #include "sampinclude.h"
 
 
-
-
 /*
 *@brief PED bone ENUM
 */
@@ -59,7 +57,6 @@ struct getPlayerPedClass_t
 	float CurrRotation;
 	float TargetRotation;
 	float RotationSpeed;
-
 };
 
 class PositionStructure
@@ -110,7 +107,6 @@ namespace gamesa
 	*/
 	inline CXTHD W2S = reinterpret_cast<CXTHD>(0x71DAB0);
 	inline CXTHD_2 W2S_2 = reinterpret_cast<CXTHD_2>(0x71DAB0);
-
 
 
 	/*
